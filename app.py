@@ -11,7 +11,7 @@ app.secret_key = 'jewelry-master-secret-key-2024'
 DB_CONFIG = {
     'host': 'localhost',
     'user': 'root',
-    'password': 'skillyha656',  # Замените на ваш пароль
+    'password': '',  # Замените на ваш пароль
     'database': 'jewelry_workshop',
     'charset': 'utf8mb4',
     'connect_timeout': 5,
