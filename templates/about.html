@@ -1,0 +1,399 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - Ювелирная мастерская{% endblock %}
+
+{% block content %}
+<!-- Герой секция -->
+<section class="hero-section text-dark py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold mb-4">
+                    <i class="fas fa-gem me-3"></i>Ювелирная мастерская
+                </h1>
+                <p class="lead mb-4" style="color: #2C3E50;">Система управления базой данных для автоматизации процессов ювелирного производства</p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-tachometer-alt me-2"></i>Перейти к дашборду
+                    </a>
+                    <a href="{{ url_for('queries') }}" class="btn btn-warning btn-lg">
+                        <i class="fas fa-search me-2"></i>Выполнить запросы
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center">
+                <div class="gem-effect" style="width: 200px; height: 200px; margin: 0 auto; border-radius: 50%; background: linear-gradient(45deg, #FFD700, #C0C0C0);">
+                    <i class="fas fa-gem display-1 text-dark" style="line-height: 200px;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- О системе -->
+<section class="py-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body p-5">
+                        <h2 class="mb-4" style="color: #2C3E50;">
+                            <i class="fas fa-info-circle me-2"></i>О системе
+                        </h2>
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <p class="lead mb-4" style="color: #2C3E50;">
+                                    Веб-интерфейс для управления базой данных ювелирной мастерской,
+                                    разработанный в рамках дисциплины "Проектирование и сопровождение баз данных".
+                                </p>
+                                <p style="color: #2C3E50;">
+                                    Система позволяет эффективно управлять всеми бизнес-процессами:
+                                </p>
+                                <ul class="list-group list-group-flush mb-4">
+                                    <li class="list-group-item" style="background: transparent; border-color: #E0E0E0; color: #2C3E50;">
+                                        <i class="fas fa-check text-success me-2"></i>
+                                        Управление клиентской базой
+                                    </li>
+                                    <li class="list-group-item" style="background: transparent; border-color: #E0E0E0; color: #2C3E50;">
+                                        <i class="fas fa-check text-success me-2"></i>
+                                        Учет ювелирных изделий и материалов
+                                    </li>
+                                    <li class="list-group-item" style="background: transparent; border-color: #E0E0E0; color: #2C3E50;">
+                                        <i class="fas fa-check text-success me-2"></i>
+                                        Обработка заказов и расчет стоимости
+                                    </li>
+                                    <li class="list-group-item" style="background: transparent; border-color: #E0E0E0; color: #2C3E50;">
+                                        <i class="fas fa-check text-success me-2"></i>
+                                        Аналитика продаж и производства
+                                    </li>
+                                    <li class="list-group-item" style="background: transparent; border-color: #E0E0E0; color: #2C3E50;">
+                                        <i class="fas fa-check text-success me-2"></i>
+                                        Формирование отчетов
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="card" style="background: rgba(255,215,0,0.05); border-color: rgba(255,215,0,0.3);">
+                                    <div class="card-body">
+                                        <h5 class="card-title" style="color: #2C3E50;">
+                                            <i class="fas fa-cogs me-2"></i>Технологии
+                                        </h5>
+                                        <div class="row text-center mt-4">
+                                            <div class="col-6 mb-3">
+                                                <div class="p-3 rounded" style="background: #FFFFFF; border: 1px solid #E0E0E0;">
+                                                    <i class="fas fa-code text-warning fs-2 mb-2"></i>
+                                                    <h6 style="color: #2C3E50;">Flask</h6>
+                                                    <small class="text-muted">Backend</small>
+                                                </div>
+                                            </div>
+                                            <div class="col-6 mb-3">
+                                                <div class="p-3 rounded" style="background: #FFFFFF; border: 1px solid #E0E0E0;">
+                                                    <i class="fas fa-database text-info fs-2 mb-2"></i>
+                                                    <h6 style="color: #2C3E50;">MySQL</h6>
+                                                    <small class="text-muted">База данных</small>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="p-3 rounded" style="background: #FFFFFF; border: 1px solid #E0E0E0;">
+                                                    <i class="fab fa-html5 text-danger fs-2 mb-2"></i>
+                                                    <h6 style="color: #2C3E50;">HTML/CSS/JS</h6>
+                                                    <small class="text-muted">Frontend</small>
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="p-3 rounded" style="background: #FFFFFF; border: 1px solid #E0E0E0;">
+                                                    <i class="fab fa-bootstrap text-purple fs-2 mb-2"></i>
+                                                    <h6 style="color: #2C3E50;">Bootstrap 5</h6>
+                                                    <small class="text-muted">UI Framework</small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Функционал -->
+        <h2 class="text-center mb-5" style="color: #2C3E50;">
+            <i class="fas fa-sliders-h me-2"></i>Возможности системы
+        </h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card border-primary h-100">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-search me-2"></i>Запросы к БД
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text" style="color: #2C3E50;">Выполнение SQL-запросов любой сложности:</p>
+                        <ul class="list-unstyled">
+                            <li style="color: #2C3E50;"><i class="fas fa-angle-right text-primary me-2"></i>SELECT с условиями</li>
+                            <li style="color: #2C3E50;"><i class="fas fa-angle-right text-primary me-2"></i>JOIN операций</li>
+                            <li style="color: #2C3E50;"><i class="fas fa-angle-right text-primary me-2"></i>Агрегирующие функции</li>
+                            <li style="color: #2C3E50;"><i class="fas fa-angle-right text-primary me-2"></i>Группировка данных</li>
+                        </ul>
+                        <a href="{{ url_for('queries') }}" class="btn btn-outline-primary w-100 mt-3">
+                            <i class="fas fa-arrow-right me-2"></i>Перейти к запросам
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border-success h-100">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-edit me-2"></i>Операции CRUD
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text" style="color: #2C3E50;">Полное управление данными:</p>
+                        <ul class="list-unstyled">
+                            <li style="color: #2C3E50;"><i class="fas fa-plus text-success me-2"></i>Добавление записей</li>
+                            <li style="color: #2C3E50;"><i class="fas fa-sync text-success me-2"></i>Обновление данных</li>
+                            <li style="color: #2C3E50;"><i class="fas fa-trash text-success me-2"></i>Удаление записей</li>
+                            <li style="color: #2C3E50;"><i class="fas fa-filter text-success me-2"></i>Фильтрация</li>
+                        </ul>
+                        <a href="{{ url_for('operations') }}" class="btn btn-outline-success w-100 mt-3">
+                            <i class="fas fa-arrow-right me-2"></i>Перейти к операциям
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border-warning h-100">
+                    <div class="card-header bg-warning text-white">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-chart-line me-2"></i>Аналитика
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text" style="color: #2C3E50;">Анализ данных мастерской:</p>
+                        <ul class="list-unstyled">
+                            <li style="color: #2C3E50;"><i class="fas fa-chart-bar text-warning me-2"></i>Статистика продаж</li>
+                            <li style="color: #2C3E50;"><i class="fas fa-money-bill-wave text-warning me-2"></i>Финансовые отчеты</li>
+                            <li style="color: #2C3E50;"><i class="fas fa-users text-warning me-2"></i>Анализ клиентов</li>
+                            <li style="color: #2C3E50;"><i class="fas fa-database text-warning me-2"></i>Мониторинг БД</li>
+                        </ul>
+                        <a href="{{ url_for('index') }}" class="btn btn-outline-warning w-100 mt-3">
+                            <i class="fas fa-arrow-right me-2"></i>Смотреть аналитику
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Быстрая статистика -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-light">
+                        <h5 class="card-title mb-0" style="color: #2C3E50;">
+                            <i class="fas fa-bolt me-2"></i>Текущая статистика
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row text-center" id="quickStats">
+                            <div class="col-md-3">
+                                <div class="stat-card">
+                                    <h3 id="clientsCount">-</h3>
+                                    <p class="mb-0" style="color: #2C3E50;">Клиентов</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="stat-card">
+                                    <h3 id="productsCount">-</h3>
+                                    <p class="mb-0" style="color: #2C3E50;">Изделий</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="stat-card">
+                                    <h3 id="ordersCount">-</h3>
+                                    <p class="mb-0" style="color: #2C3E50;">Заказов</p>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="stat-card">
+                                    <h3 id="materialsCount">-</h3>
+                                    <p class="mb-0" style="color: #2C3E50;">Материалов</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Об авторе -->
+        <div class="row mt-5">
+            <div class="col-12">
+                <div class="card border-secondary">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="card-title mb-0">
+                            <i class="fas fa-user-graduate me-2"></i>Об авторе проекта
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-3 text-center mb-4 mb-md-0">
+                                <div style="width: 150px; height: 150px; margin: 0 auto; border-radius: 50%; background: linear-gradient(45deg, #FFD700, #C0C0C0); display: flex; align-items: center; justify-content: center;">
+                                    <i class="fas fa-user-circle fa-5x text-dark"></i>
+                                </div>
+                                <h5 class="mt-3" style="color: #2C3E50;">Шокуева Диана</h5>
+                                <small class="text-muted">Разработчик проекта</small>
+                            </div>
+                            <div class="col-md-9">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <div class="card h-100" style="background: rgba(255,215,0,0.05);">
+                                            <div class="card-body">
+                                                <h6 class="card-title" style="color: #2C3E50;">
+                                                    <i class="fas fa-graduation-cap me-2"></i>Образование
+                                                </h6>
+                                                <ul class="list-unstyled mb-0">
+                                                    <li class="mb-2" style="color: #2C3E50;">
+                                                        <strong>Университет:</strong> КБГУ
+                                                    </li>
+                                                    <li class="mb-2" style="color: #2C3E50;">
+                                                        <strong>Направление:</strong> ИВТ ПОСВТиАС
+                                                    </li>
+                                                    <li class="mb-2" style="color: #2C3E50;">
+                                                        <strong>Курс:</strong> 3 курс
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <div class="card h-100" style="background: rgba(255,215,0,0.05);">
+                                            <div class="card-body">
+                                                <h6 class="card-title" style="color: #2C3E50;">
+                                                    <i class="fas fa-book me-2"></i>Дисциплина
+                                                </h6>
+                                                <ul class="list-unstyled mb-0">
+                                                    <li class="mb-2" style="color: #2C3E50;">
+                                                        <strong>Название:</strong> Проектирование и сопровождение БД
+                                                    </li>
+                                                    <li class="mb-2" style="color: #2C3E50;">
+                                                        <strong>Тема проекта:</strong> Ювелирная мастерская
+                                                    </li>
+                                                    <li class="mb-2" style="color: #2C3E50;">
+                                                        <strong>Год:</strong> 2025
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="card mt-3" style="background: rgba(255,215,0,0.1); border-color: rgba(255,215,0,0.3);">
+                                    <div class="card-body">
+                                        <h6 class="card-title" style="color: #2C3E50;">
+                                            <i class="fas fa-project-diagram me-2"></i>О проекте
+                                        </h6>
+                                        <p class="mb-0" style="color: #2C3E50;">
+                                            Данный сайт разработан в рамках дисциплины
+                                            <strong>"Проектирование и сопровождение баз данных"</strong>
+                                            для учебного проекта по теме
+                                            <strong>"Управление ювелирной мастерской"</strong>.
+                                            Проект демонстрирует практическое применение знаний в области
+                                            проектирования баз данных и создания веб-интерфейсов для управления
+                                            производственными процессами ювелирной мастерской.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Статус системы -->
+<section class="py-4" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="d-flex align-items-center">
+                    <div class="status-indicator"></div>
+                    <div>
+                        <h6 class="mb-0" style="color: #2C3E50;">Статус базы данных</h6>
+                        <small class="text-muted" id="dbStatus">Проверка...</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <small class="text-muted" style="color: #6C757D !important;">
+                    Проект по дисциплине "Проектирование и сопровождение баз данных"
+                </small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+// Обновляем статус БД при загрузке страницы
+document.addEventListener('DOMContentLoaded', function() {
+    const statusElement = document.getElementById('dbStatus');
+    if (!statusElement) return;
+
+    statusElement.innerHTML = '<span class="text-warning">⏳ Проверка подключения...</span>';
+
+    const timeout = setTimeout(() => {
+        statusElement.innerHTML = '<span class="text-danger">❌ Таймаут проверки</span>';
+    }, 8000);
+
+    fetch('/api/check_connection')
+        .then(response => response.json())
+        .then(data => {
+            clearTimeout(timeout);
+            if (data.success) {
+                statusElement.innerHTML = '<span class="text-success">✅ База данных подключена</span>';
+                updateQuickStats();
+            } else {
+                statusElement.innerHTML = `<span class="text-danger">❌ Ошибка: ${data.error || 'Нет подключения к БД'}</span>`;
+            }
+        })
+        .catch(error => {
+            clearTimeout(timeout);
+            statusElement.innerHTML = '<span class="text-danger">❌ Ошибка сети при проверке</span>';
+        });
+});
+
+// Обновление статистики
+function updateQuickStats() {
+    fetch('/api/check_data_integrity')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success && data.data) {
+                data.data.forEach(row => {
+                    switch(row.TableName) {
+                        case 'Клиенты':
+                            document.getElementById('clientsCount').textContent = row.Count;
+                            break;
+                        case 'Изделия':
+                            document.getElementById('productsCount').textContent = row.Count;
+                            break;
+                        case 'Заказы':
+                            document.getElementById('ordersCount').textContent = row.Count;
+                            break;
+                        case 'Материалы':
+                            document.getElementById('materialsCount').textContent = row.Count;
+                            break;
+                    }
+                });
+            }
+        })
+        .catch(error => {
+            console.error('Ошибка загрузки статистики:', error);
+        });
+}
+</script>
+{% endblock %}

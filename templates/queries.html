@@ -1,0 +1,349 @@
+{% extends "base.html" %}
+
+{% block title %}Запросы к базе данных{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="display-5 fw-bold mb-4" style="color: var(--gold);">
+                <i class="fas fa-search me-3"></i>Запросы к базе данных
+            </h1>
+            <p class="lead mb-5">Выполнение предопределенных запросов и фильтрация данных ювелирной мастерской</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Клиенты -->
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-users me-2"></i>Клиенты
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary" onclick="executeQuery('all_clients')">
+                            👥 Все клиенты
+                        </button>
+                        <button class="btn btn-outline-primary" onclick="executeQuery('regular_clients')">
+                            ⭐ Постоянные клиенты
+                        </button>
+                        <button class="btn btn-outline-primary" onclick="executeQuery('clients_with_discount')">
+                            💰 Клиенты со скидкой
+                        </button>
+                        <button class="btn btn-outline-primary" onclick="executeQuery('top_clients')">
+                            🏆 Лучшие клиенты
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Изделия -->
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-ring me-2"></i>Изделия
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-success" onclick="executeQuery('all_products')">
+                            💎 Все изделия
+                        </button>
+                        <button class="btn btn-outline-success" onclick="executeQuery('products_by_type')">
+                            📋 Изделия по типам
+                        </button>
+                        <button class="btn btn-outline-success" onclick="executeQuery('expensive_products')">
+                            💵 Дорогие изделия
+                        </button>
+                        <button class="btn btn-outline-success" onclick="executeQuery('products_with_materials')">
+                            🔗 Изделия с материалами
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Заказы -->
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-shopping-cart me-2"></i>Заказы
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-warning" onclick="executeQuery('all_orders')">
+                            📦 Все заказы
+                        </button>
+                        <button class="btn btn-outline-warning" onclick="executeQuery('recent_orders')">
+                            🆕 Последние заказы
+                        </button>
+                        <button class="btn btn-outline-warning" onclick="executeQuery('order_details')">
+                            🔍 Детали заказов
+                        </button>
+                        <button class="btn btn-outline-warning" onclick="executeQuery('monthly_revenue')">
+                            📅 Выручка по месяцам
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Материалы и аналитика -->
+        <div class="col-md-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-chart-line me-2"></i>Аналитика
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-info" onclick="executeQuery('all_materials')">
+                            ⚙️ Все материалы
+                        </button>
+                        <button class="btn btn-outline-info" onclick="executeQuery('material_usage')">
+                            🔗 Использование материалов
+                        </button>
+                        <button class="btn btn-outline-info" onclick="executeQuery('sales_statistics')">
+                            📊 Статистика продаж
+                        </button>
+                        <button class="btn btn-outline-info" onclick="executeQuery('check_data_integrity')">
+                            ✅ Проверка целостности
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Сложные запросы -->
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-brain me-2"></i>Сложные запросы
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="d-grid">
+                                <button class="btn btn-outline-purple" onclick="executeQuery('join_all_tables')">
+                                    🔗 JOIN всех таблиц
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="d-grid">
+                                <button class="btn btn-outline-purple" onclick="executeQuery('clients_orders_products')">
+                                    👥📦💎 Клиенты + Заказы + Изделия
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="d-grid">
+                                <button class="btn btn-outline-purple" onclick="executeQuery('product_cost_calculation')">
+                                    🧮 Расчет стоимости изделий
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Пользовательский запрос -->
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-terminal me-2"></i>Пользовательский запрос
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label">Введите SQL запрос:</label>
+                        <textarea class="form-control" id="customQuery" rows="4"
+                                  placeholder="SELECT * FROM clients WHERE..."></textarea>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary flex-grow-1" onclick="executeCustomQuery()">
+                            <i class="fas fa-play me-2"></i>Выполнить запрос
+                        </button>
+                        <button class="btn btn-outline-secondary" onclick="clearCustomQuery()">
+                            <i class="fas fa-eraser me-2"></i>Очистить
+                        </button>
+                    </div>
+                    <div class="mt-3">
+                        <small class="text-muted">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Примеры запросов:
+                            <code>SELECT * FROM clients LIMIT 5</code> |
+                            <code>SELECT name, price_per_gram FROM materials</code>
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function clearCustomQuery() {
+    document.getElementById('customQuery').value = '';
+}
+
+// Примеры предварительно определенных запросов
+const queryExamples = {
+    'all_clients': "SELECT * FROM clients ORDER BY full_name",
+    'regular_clients': "SELECT * FROM clients WHERE is_regular = TRUE",
+    'clients_with_discount': "SELECT * FROM clients WHERE discount_percent > 0",
+    'top_clients': `SELECT c.full_name, COUNT(o.id) as order_count, SUM(o.final_price) as total_spent
+FROM clients c
+LEFT JOIN orders o ON c.id = o.client_id
+GROUP BY c.id
+ORDER BY total_spent DESC
+LIMIT 10`,
+
+    'all_products': `SELECT p.*, pt.name as type_name
+FROM products p
+JOIN product_types pt ON p.product_type_id = pt.id`,
+
+    'products_by_type': `SELECT pt.name, COUNT(p.id) as product_count, AVG(p.weight) as avg_weight
+FROM product_types pt
+LEFT JOIN products p ON pt.id = p.product_type_id
+GROUP BY pt.id`,
+
+    'expensive_products': `SELECT p.*, pt.name as type_name
+FROM products p
+JOIN product_types pt ON p.product_type_id = pt.id
+WHERE p.base_price > 30000
+ORDER BY p.base_price DESC`,
+
+    'all_orders': `SELECT o.*, c.full_name, p.weight, p.base_price
+FROM orders o
+JOIN clients c ON o.client_id = c.id
+JOIN products p ON o.product_id = p.id
+ORDER BY o.order_date DESC`,
+
+    'recent_orders': `SELECT o.*, c.full_name
+FROM orders o
+JOIN clients c ON o.client_id = c.id
+WHERE o.order_date >= DATE_SUB(CURDATE(), INTERVAL 30 DAY)`,
+
+    'order_details': `SELECT o.id, c.full_name, p.weight, p.base_price,
+       o.final_price, o.order_date,
+       (p.base_price - o.final_price) as discount_amount
+FROM orders o
+JOIN clients c ON o.client_id = c.id
+JOIN products p ON o.product_id = p.id`,
+
+    'monthly_revenue': `SELECT
+    DATE_FORMAT(order_date, '%Y-%m') as month,
+    COUNT(*) as order_count,
+    SUM(final_price) as total_revenue
+FROM orders
+GROUP BY DATE_FORMAT(order_date, '%Y-%m')
+ORDER BY month DESC`,
+
+    'all_materials': "SELECT * FROM materials ORDER BY price_per_gram DESC",
+
+    'material_usage': `SELECT m.name, SUM(pm.material_weight) as total_used
+FROM product_materials pm
+JOIN materials m ON pm.material_id = m.id
+GROUP BY m.id
+ORDER BY total_used DESC`,
+
+    'sales_statistics': `SELECT
+    YEAR(o.order_date) as year,
+    MONTH(o.order_date) as month,
+    COUNT(DISTINCT o.client_id) as unique_clients,
+    COUNT(o.id) as total_orders,
+    SUM(o.final_price) as total_revenue
+FROM orders o
+GROUP BY YEAR(o.order_date), MONTH(o.order_date)
+ORDER BY year DESC, month DESC`,
+
+    'join_all_tables': `SELECT
+    c.full_name as client,
+    p.weight as product_weight,
+    p.base_price as product_price,
+    pt.name as product_type,
+    m.name as material,
+    pm.material_weight,
+    o.order_date,
+    o.final_price as final_order_price
+FROM orders o
+JOIN clients c ON o.client_id = c.id
+JOIN products p ON o.product_id = p.id
+JOIN product_types pt ON p.product_type_id = pt.id
+LEFT JOIN product_materials pm ON p.id = pm.product_id
+LEFT JOIN materials m ON pm.material_id = m.id
+ORDER BY o.order_date DESC
+LIMIT 20`,
+
+    'clients_orders_products': `SELECT
+    c.full_name,
+    c.phone,
+    c.discount_percent,
+    o.order_date,
+    o.final_price,
+    p.weight,
+    p.base_price,
+    pt.name as product_type
+FROM clients c
+JOIN orders o ON c.id = o.client_id
+JOIN products p ON o.product_id = p.id
+JOIN product_types pt ON p.product_type_id = pt.id
+ORDER BY o.order_date DESC
+LIMIT 15`,
+
+    'product_cost_calculation': `SELECT
+    p.id,
+    p.weight,
+    p.base_price,
+    SUM(pm.material_weight * m.price_per_gram) as material_cost,
+    p.base_price - SUM(pm.material_weight * m.price_per_gram) as added_value
+FROM products p
+JOIN product_materials pm ON p.id = pm.product_id
+JOIN materials m ON pm.material_id = m.id
+GROUP BY p.id, p.weight, p.base_price
+ORDER BY added_value DESC`
+};
+
+// Переопределяем executeQuery для использования наших примеров
+const originalExecuteQuery = executeQuery;
+executeQuery = function(queryType) {
+    if (queryExamples[queryType]) {
+        showLoading(`Выполнение запроса: ${queryType}...`);
+
+        fetch('/api/query', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ sql: queryExamples[queryType] })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showResults(data);
+            } else {
+                showError(data.error || 'Неизвестная ошибка');
+            }
+        })
+        .catch(error => {
+            showError('Ошибка сети: ' + error.message);
+        });
+    } else {
+        originalExecuteQuery(queryType);
+    }
+};
+</script>
+{% endblock %}

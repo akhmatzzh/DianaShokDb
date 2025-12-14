@@ -1,0 +1,375 @@
+{% extends "base.html" %}
+
+{% block title %}Дашборд - Ювелирная мастерская{% endblock %}
+
+{% block content %}
+<!-- Герой секция -->
+<section class="hero-section text-dark py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold mb-4">
+                    <i class="fas fa-gem me-3"></i>Дашборд мастерской
+                </h1>
+                <p class="lead mb-4">Панель управления и быстрый доступ к данным ювелирной мастерской</p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="{{ url_for('operations') }}" class="btn btn-primary btn-lg">
+                        <i class="fas fa-edit me-2"></i>Операции с данными
+                    </a>
+                    <a href="{{ url_for('queries') }}" class="btn btn-warning btn-lg">
+                        <i class="fas fa-search me-2"></i>Выполнить запросы
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center">
+                <div class="gem-effect" style="width: 200px; height: 200px; margin: 0 auto; border-radius: 50%; background: linear-gradient(45deg, #FFD700, #C0C0C0);">
+                    <i class="fas fa-gem display-1 text-dark" style="line-height: 200px;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Быстрый доступ -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5" style="color: #2C3E50;">
+            <i class="fas fa-bolt me-2"></i>Быстрый доступ к данным
+        </h2>
+        <div class="row g-4">
+            <!-- Клиенты -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0" style="color: #2C3E50;">
+                            <i class="fas fa-users me-2"></i>Клиенты
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text" style="color: #2C3E50;">Работа с клиентами мастерской</p>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-outline-primary btn-sm" onclick="executeQuery('all_clients')">
+                                👥 Все клиенты
+                            </button>
+                            <button class="btn btn-outline-primary btn-sm" onclick="executeQuery('regular_clients')">
+                                ⭐ Постоянные клиенты
+                            </button>
+                            <button class="btn btn-outline-primary btn-sm" onclick="executeQuery('client_statistics')">
+                                📊 Статистика клиентов
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Изделия -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0" style="color: #2C3E50;">
+                            <i class="fas fa-ring me-2"></i>Изделия
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text" style="color: #2C3E50;">Информация о ювелирных изделиях</p>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-outline-success btn-sm" onclick="executeQuery('all_products')">
+                                💎 Все изделия
+                            </button>
+                            <button class="btn btn-outline-success btn-sm" onclick="executeQuery('top_expensive_products')">
+                                💵 Дорогие изделия
+                            </button>
+                            <button class="btn btn-outline-success btn-sm" onclick="executeQuery('best_selling_products')">
+                                🏆 Хиты продаж
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Заказы -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0" style="color: #2C3E50;">
+                            <i class="fas fa-shopping-cart me-2"></i>Заказы
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text" style="color: #2C3E50;">Управление заказами клиентов</p>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-outline-warning btn-sm" onclick="executeQuery('all_orders')">
+                                📦 Все заказы
+                            </button>
+                            <button class="btn btn-outline-warning btn-sm" onclick="executeQuery('recent_orders_with_details')">
+                                🆕 Последние заказы
+                            </button>
+                            <button class="btn btn-outline-warning btn-sm" onclick="executeQuery('monthly_sales_report')">
+                                📅 Отчет по месяцам
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Материалы -->
+            <div class="col-md-6 col-lg-3">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0" style="color: #2C3E50;">
+                            <i class="fas fa-weight me-2"></i>Материалы
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text" style="color: #2C3E50;">Учет материалов и сырья</p>
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-outline-info btn-sm" onclick="executeQuery('all_materials')">
+                                ⚙️ Все материалы
+                            </button>
+                            <button class="btn btn-outline-info btn-sm" onclick="executeQuery('most_popular_materials')">
+                                🔗 Популярные материалы
+                            </button>
+                            <button class="btn btn-outline-info btn-sm" onclick="executeQuery('material_costs_by_product')">
+                                💸 Стоимость материалов
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Статистика -->
+<section class="py-5 bg-dark-section">
+    <div class="container">
+        <h2 class="text-center mb-5" style="color: #2C3E50;">
+            <i class="fas fa-chart-bar me-2"></i>Статистика мастерской
+        </h2>
+        <div class="row text-center" id="quickStats">
+            <div class="col-md-3 mb-4">
+                <div class="stat-card">
+                    <h3 id="clientsCount">-</h3>
+                    <p class="mb-0" style="color: #2C3E50;">Клиентов</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-card">
+                    <h3 id="productsCount">-</h3>
+                    <p class="mb-0" style="color: #2C3E50;">Изделий</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-card">
+                    <h3 id="ordersCount">-</h3>
+                    <p class="mb-0" style="color: #2C3E50;">Заказов</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-card">
+                    <h3 id="materialsCount">-</h3>
+                    <p class="mb-0" style="color: #2C3E50;">Материалов</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Расширенная аналитика -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5" style="color: #2C3E50;">
+            <i class="fas fa-chart-pie me-2"></i>Расширенная аналитика
+        </h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0" style="color: #2C3E50;">
+                            <i class="fas fa-money-bill-wave me-2"></i>Финансы
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-outline-primary" onclick="executeQuery('regular_clients_analysis')">
+                                📈 Анализ клиентов
+                            </button>
+                            <button class="btn btn-outline-primary" onclick="executeQuery('product_inventory_value')">
+                                📦 Стоимость инвентаря
+                            </button>
+                            <button class="btn btn-outline-primary" onclick="executeQuery('join_all_tables')">
+                                🔗 Все данные (JOIN)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0" style="color: #2C3E50;">
+                            <i class="fas fa-calculator me-2"></i>Расчеты
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-outline-success" onclick="executeQuery('products_by_type')">
+                                📊 Изделия по типам
+                            </button>
+                            <button class="btn btn-outline-success" onclick="executeQuery('material_usage')">
+                                ⚖️ Использование материалов
+                            </button>
+                            <button class="btn btn-outline-success" onclick="executeQuery('product_cost_calculation')">
+                                🧮 Расчет себестоимости
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0" style="color: #2C3E50;">
+                            <i class="fas fa-database me-2"></i>База данных
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-grid gap-2">
+                            <button class="btn btn-outline-info" onclick="showTables()">
+                                📋 Показать таблицы
+                            </button>
+                            <button class="btn btn-outline-info" onclick="testConnection()">
+                                🔗 Проверить подключение
+                            </button>
+                            <button class="btn btn-outline-info" onclick="executeQuery('check_data_integrity')">
+                                ✅ Проверка целостности
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Статус системы -->
+<section class="py-4" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="d-flex align-items-center">
+                    <div class="status-indicator"></div>
+                    <div>
+                        <h6 class="mb-0" style="color: #2C3E50;">Статус базы данных</h6>
+                        <small class="text-muted" id="dbStatus">Проверка...</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 text-md-end">
+                <small class="text-muted" style="color: #6C757D !important;">
+                    Ювелирная мастерская © 2024 | Шокуева Диана
+                </small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+// Обновляем статус БД при загрузке страницы
+document.addEventListener('DOMContentLoaded', function() {
+    const statusElement = document.getElementById('dbStatus');
+    if (!statusElement) return;
+
+    statusElement.innerHTML = '<span class="text-warning">⏳ Проверка подключения...</span>';
+
+    const timeout = setTimeout(() => {
+        statusElement.innerHTML = '<span class="text-danger">❌ Таймаут проверки</span>';
+    }, 8000);
+
+    fetch('/api/check_connection')
+        .then(response => response.json())
+        .then(data => {
+            clearTimeout(timeout);
+            if (data.success) {
+                statusElement.innerHTML = '<span class="text-success">✅ База данных подключена</span>';
+                updateQuickStats();
+            } else {
+                statusElement.innerHTML = `<span class="text-danger">❌ Ошибка: ${data.error || 'Нет подключения к БД'}</span>`;
+            }
+        })
+        .catch(error => {
+            clearTimeout(timeout);
+            statusElement.innerHTML = '<span class="text-danger">❌ Ошибка сети при проверке</span>';
+        });
+});
+
+// Обновление статистики
+function updateQuickStats() {
+    fetch('/api/check_data_integrity')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success && data.data) {
+                data.data.forEach(row => {
+                    switch(row.TableName) {
+                        case 'Клиенты':
+                            document.getElementById('clientsCount').textContent = row.Count;
+                            break;
+                        case 'Изделия':
+                            document.getElementById('productsCount').textContent = row.Count;
+                            break;
+                        case 'Заказы':
+                            document.getElementById('ordersCount').textContent = row.Count;
+                            break;
+                        case 'Материалы':
+                            document.getElementById('materialsCount').textContent = row.Count;
+                            break;
+                    }
+                });
+            }
+        })
+        .catch(error => {
+            console.error('Ошибка загрузки статистики:', error);
+        });
+}
+
+// Диагностические функции
+function testConnection() {
+    showLoading('Проверка подключения к БД...');
+
+    fetch('/api/debug/connection')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showResults({
+                    success: true,
+                    data: [{ result: data.message }],
+                    columns: ['Результат'],
+                    rowcount: 1
+                });
+            } else {
+                showError(data.error);
+            }
+        })
+        .catch(error => {
+            showError('Ошибка проверки подключения: ' + error.message);
+        });
+}
+
+function showTables() {
+    fetch('/api/debug/tables')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showResults(data);
+            } else {
+                showError(data.error);
+            }
+        })
+        .catch(error => {
+            showError('Ошибка: ' + error.message);
+        });
+}
+</script>
+{% endblock %}
